@@ -17,7 +17,7 @@ export async function runCommand(
         AttachStderr: true
     });
 
-    const stream = await container.start({});
+    const stream = await exec.start({ hijack: true, stdin: false });
 
     let stdout = "";
     let stderr = "";

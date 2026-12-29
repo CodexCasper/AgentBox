@@ -57,7 +57,7 @@ export async function callLlm(messages: ChatMessage[]): Promise<LlmResponse> {
       name: "Gemini",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       apiKey: process.env.GEMINI_API_KEY,
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
     },
     {
       name: "Groq",
@@ -115,6 +115,12 @@ export async function callLlm(messages: ChatMessage[]): Promise<LlmResponse> {
         args: JSON.parse(tc.function.arguments || "{}"),
       }));
 
+      const cleanMessage: ChatMessage = {
+        role: "assistant",
+        content: message.content ?? "",
+        ...(message.tool_calls ? { tool_calls: message.tool_calls } : {}),
+      };
+      
       return {
         assistantMessage: message,
         textContent: message.content ?? "",
